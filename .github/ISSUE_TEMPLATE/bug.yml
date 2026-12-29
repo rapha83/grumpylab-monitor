@@ -1,0 +1,28 @@
+name: Relatar problema
+description: Informe um erro reproduzível com dados fictícios
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use somente dados fictícios. Não inclua endereços, QR, chaves, perfis ou logs completos.
+        Para questões de segurança, consulte SECURITY.md antes de abrir uma issue.
+  - type: input
+    id: version
+    attributes:
+      label: Versão do app e do sistema
+      placeholder: Versão, plataforma e modo de conexão, sem identificadores
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Passos para reproduzir
+      description: Se possível, reproduza no modo Demonstração.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Resultado esperado e resultado observado
+    validations:
+      required: true
