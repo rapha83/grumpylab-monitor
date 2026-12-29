@@ -111,6 +111,8 @@ docs/conexoes.md
 docs/desenvolvimento.md
 docs/english.md
 docs/hardware.md
+docs/images/ipad.png
+docs/images/iphone-duo.png
 docs/instalacao.md
 docs/lancamento.md
 docs/pareamento.md

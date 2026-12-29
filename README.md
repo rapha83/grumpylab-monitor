@@ -1,8 +1,25 @@
 # GrumpyLab Monitor
 
+[![versão 1.0.0](https://img.shields.io/badge/vers%C3%A3o-1.0.0-238636)](CHANGELOG.md)
+[![licença MIT + Commons Clause](https://img.shields.io/badge/licen%C3%A7a-MIT_%2B_Commons_Clause-007ec6)](LICENSE)
+[![iOS e iPadOS 15+](https://img.shields.io/badge/iOS_%7C_iPadOS-15%2B-8250df)](docs/instalacao.md)
+[![Swift com UIKit](https://img.shields.io/badge/Swift-UIKit-f05138)](docs/desenvolvimento.md)
+[![Python 3.10+ para pareamento](https://img.shields.io/badge/pareamento-Python_3.10%2B-007ec6)](docs/pareamento.md)
+
 Acompanhe computadores macOS, Windows e Linux no iPhone ou iPad. O GrumpyLab lê métricas por SSH, compara GPUs e modelos de IA e exibe interrupções e recuperações. Para interagir com uma máquina, configure separadamente o terminal ou a tela remota.
 
 **[Instalar](docs/instalacao.md) · [Parear por QR](docs/pareamento.md) · [Configurar SSH](docs/conexoes.md) · [Guia de uso](docs/uso.md) · [English](docs/english.md)**
+
+![Visão geral no iPad com três máquinas simuladas, geração de tokens, uso da GPU e modelos em memória](docs/images/ipad.png)
+
+<details>
+<summary>Ver o painel no iPhone Duo</summary>
+
+<p align="center">
+  <img src="docs/images/iphone-duo.png" width="380" alt="Visão geral na tela externa do iPhone Duo com cartões de três máquinas simuladas e navegação lateral">
+</p>
+
+</details>
 
 ## Versão 1.0.0
 
