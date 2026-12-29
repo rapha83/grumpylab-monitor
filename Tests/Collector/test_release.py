@@ -16,7 +16,7 @@ class ReleaseTests(unittest.TestCase):
     def test_version_and_manifest(self):
         files = release.files(ROOT, source_only=True)
         version = release.version_for(files)
-        self.assertIn("## Versão " + version, files["README.md"].decode())
+        self.assertIn("## Version " + version, files["README.md"].decode())
         for folder in ("App", "Sources", "Tests", "Native", "scripts", "docs"):
             for source in (ROOT / folder).rglob("*"):
                 if source.suffix in (".swift", ".c", ".h", ".py", ".md", ".strings", ".command", ".cmd"):

@@ -1,14 +1,14 @@
-# Componentes de terceiros
+# Third-party components
 
-A [licença do GrumpyLab](LICENSE) se aplica ao material próprio. Cada componente abaixo mantém seus termos. Os avisos que acompanham o app estão em [DesktopLicenses.txt](App/DesktopLicenses.txt).
+The [GrumpyLab license](LICENSE) applies to the project's own work. Each dependency retains its own terms. The app includes [desktop license notices](App/DesktopLicenses.txt).
 
-| Componente | Finalidade | Referência |
+| Component | Purpose | Reference |
 | --- | --- | --- |
-| SwiftNIO e SwiftNIO SSH | Conexões e canais SSH | [Versões fixadas no Xcode](GrumpyLab.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved) |
-| SwiftTerm | Emulação do terminal | [Projeto](https://github.com/migueldeicaza/SwiftTerm) |
-| RoyalVNCKit, CryptoSwift e Cstb | Cliente de tela remota | [RoyalVNC](https://github.com/royalapplications/royalvnc) |
-| FreeRDP e OpenSSL | Biblioteca nativa RDP | [Versões e hashes de compilação](scripts/build-desktop.sh) |
-| AsyncSSH, psutil e qrcode | Assistente instalado no computador | [Dependências instaladas separadamente](scripts/pairing/requirements.txt) |
-| Tux | Ícone do Linux feito por Larry Ewing (lewing@isc.tamu.edu) com The GIMP | [Imagem e permissão de uso](https://commons.wikimedia.org/wiki/File:Tux.png) |
+| SwiftNIO and SwiftNIO SSH | SSH connections and channels | [Pinned Xcode revisions](GrumpyLab.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved) |
+| SwiftTerm | Terminal emulation | [Project](https://github.com/migueldeicaza/SwiftTerm) |
+| RoyalVNCKit, CryptoSwift and Cstb | Remote desktop client | [RoyalVNC](https://github.com/royalapplications/royalvnc) |
+| FreeRDP and OpenSSL | Native RDP library | [Build versions and hashes](scripts/build-desktop.sh) |
+| AsyncSSH, psutil and qrcode | Computer setup wizard | [Python dependencies](scripts/pairing/requirements.txt) |
+| Tux | Linux icon by Larry Ewing (lewing@isc.tamu.edu), made with The GIMP | [Image and permission](https://commons.wikimedia.org/wiki/File:Tux.png) |
 
-O gerenciador de pacotes do Xcode resolve as dependências Swift. O assistente de pareamento instala os pacotes Python em um ambiente isolado após confirmação. Os códigos-fonte desses pacotes não fazem parte do repositório. Consulte também os arquivos de licença distribuídos pelos fornecedores das versões que você utilizar.
+Xcode resolves Swift packages. After confirmation, the pairing wizard installs Python dependencies in an isolated environment. The repository excludes dependency source trees. Consult the license files supplied with the versions you use.

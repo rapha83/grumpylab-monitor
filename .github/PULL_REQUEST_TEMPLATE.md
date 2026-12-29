@@ -1,10 +1,10 @@
-## Problema e solução
+## Problem and solution
 
-Descreva o comportamento anterior e o que mudou.
+Describe the previous behavior and what changed.
 
-## Verificação
+## Verification
 
-- [ ] Informei os testes realizados e as limitações.
-- [ ] Revisei o diff e usei apenas exemplos fictícios, sem dados de acesso, rede ou assinatura.
-- [ ] Conferi a compatibilidade dos cadastros, chaves e preferências.
-- [ ] Atualizei documentação, traduções e manifesto da distribuição quando necessário.
+- [ ] I listed the tests I ran and any limits to verification.
+- [ ] I reviewed the diff and used synthetic examples without access, network or signing details.
+- [ ] I checked compatibility with existing profiles, keys and preferences.
+- [ ] I updated documentation, translations and the distribution manifest where needed.

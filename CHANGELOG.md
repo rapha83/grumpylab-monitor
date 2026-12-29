@@ -1,20 +1,20 @@
 # GrumpyLab 1.0.0 · build 23
 
-## Atualização
+## Upgrading
 
-Mantenha o app instalado. Use o mesmo Bundle ID, a mesma equipe de assinatura e o acesso original ao Keychain. O iPad e o iPhone guardam seus próprios cadastros. Não é necessário gerar novas chaves, refazer o pareamento ou atualizar o coletor apenas para manter os acessos existentes.
+Keep the existing app installed. Use the same bundle ID, signing team and Keychain access. Each iPad and iPhone stores its own profiles. Existing connections require no new keys, pairing or collector update.
 
-## Mudanças desde a 0.11.0
+## Changes since 0.11.0
 
-- Salvar preferências sem editar uma conexão preserva o registro original dessa máquina. A estrutura do catálogo e os identificadores de acesso continuam os mesmos.
-- O instalador guiado verifica também a data de validade do perfil de desenvolvimento e a versão do pacote antes de iniciar a transferência por USB.
-- Se a leitura inicial ou o início do serviço falhar durante um reparo, o assistente tenta restaurar os arquivos da instalação anterior e reativar o serviço registrado. O reparo mantém a identidade e as autorizações.
-- Um inventário muito grande deixa de impedir a leitura básica da máquina. Após uma pausa longa, o vLLM aguarda uma nova amostra para calcular a taxa. As séries antigas ficam limitadas a 96 por máquina nesse serviço.
-- A leitura do cache descarta contadores inconsistentes antes de combiná-los. O histórico em memória descarta blocos expirados de uma só vez ao retomar uma sessão.
-- A distribuição agora inclui pacotes separados para o projeto completo, o código-fonte e o assistente, além de uma lista de hashes SHA-256.
+- Saving unrelated preferences preserves each original connection record. Catalog format and access identifiers remain stable.
+- The installer checks provisioning profile expiration and package version before USB transfer.
+- If the first reading or service startup fails during repair, the wizard tries to restore the previous files and restart the registered service. Repair preserves identity and authorizations.
+- Large inventories no longer block basic readings. After a long pause, vLLM waits for a fresh sample before calculating rates. It keeps up to 96 historical series per machine.
+- The cache reader drops inconsistent counters before aggregation. In-memory history removes expired blocks in one pass on resume.
+- The release provides separate app project, setup and source archives with SHA-256 checksums.
 
-## Limites desta versão
+## Limitations
 
-O painel e a navegação são os da 0.11.0. A coleta continua em primeiro plano. O QR e a tela remota usam destinos privados. O terminal SSH pode usar o endereço público configurado manualmente. Sensores e identificação de GPU dependem do driver. Não há alteração na renovação de assinatura.
+The dashboard and navigation retain the 0.11.0 layout. Collection runs in the foreground. QR pairing and remote desktop require private destinations. Manually configured SSH supports public destinations. Sensor and GPU identification depend on drivers. Signing renewal is unchanged.
 
-[Instalação](docs/instalacao.md) · [Atualização e testes](docs/lancamento.md) · [Privacidade](docs/privacidade.md)
+[Installation](docs/installation.md) · [Upgrades and checks](docs/distribution.md) · [Privacy](docs/privacy.md)

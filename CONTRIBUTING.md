@@ -1,17 +1,17 @@
-# Contribuir com o GrumpyLab
+# Contributing to GrumpyLab
 
-Leia a [licença](LICENSE) e a [arquitetura](docs/arquitetura.md) antes de começar. Para uma mudança ampla, descreva o problema e a proposta em uma issue. Para assuntos confidenciais, siga a [política de segurança](SECURITY.md).
+Read the [license](LICENSE) and [architecture](docs/architecture.md) first. For a large change, open an issue describing the problem and proposed solution. Follow the [security policy](SECURITY.md) for confidential reports.
 
-## Preparar uma mudança
+## Prepare a change
 
-1. Crie uma branch a partir de `main`. Mantenha a alteração focada em um problema.
-2. Use a demonstração ou dados sintéticos. Use domínios como `node.example.org` e endereços reservados para documentação. Não anexe logs brutos, QR, arquivos de assinatura, capturas reais ou detalhes de infraestrutura.
-3. Acrescente um teste que reproduza o comportamento. Preserve os identificadores do Keychain e a compatibilidade com os cadastros existentes. Para textos da interface, atualize português do Brasil e inglês.
-4. Execute os [testes relevantes](docs/desenvolvimento.md#testes). Se adicionar ou remover um arquivo distribuído, ajuste `scripts/release-files.txt` e valide o pacote gerado.
-5. Revise `git status --short`, `git diff --cached --check` e o conteúdo preparado antes de enviar.
+1. Branch from `main` and focus on one problem.
+2. Use Demo or synthetic fixtures. Choose documentation addresses and names such as `node.example.org`. Keep raw logs, pairing codes, signing files, real screenshots and infrastructure details private.
+3. Add a regression test. Preserve Keychain identifiers and compatibility with existing profiles. Update both English and Brazilian Portuguese when changing interface strings. Write project documentation in English.
+4. Run the [relevant tests](docs/development.md#tests). If you add or remove distributed files, update `scripts/release-files.txt` and check the generated archives.
+5. Review `git status --short`, `git diff --cached --check` and the staged content before pushing.
 
-## Abrir um pull request
+## Open a pull request
 
-Explique o problema, a mudança, os testes executados e o que não foi possível verificar. Inclua instruções de migração quando houver impacto nos dados. Para mudanças de interface, use imagens da demonstração. Não inclua alterações de equipe de assinatura, perfis locais ou bibliotecas compiladas.
+Explain the problem, the change, what you tested and any limits to verification. Include migration steps for changes affecting stored data. Use Demo screenshots for interface changes. Exclude signing team changes, local profiles and compiled libraries.
 
-Ao enviar uma contribuição, confirme que tem direito de disponibilizá-la nos termos do projeto. Preserve autoria e avisos de terceiros.
+Confirm that you have the right to contribute under the project's license. Preserve third-party notices and attribution.

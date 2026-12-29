@@ -1,93 +1,89 @@
 # GrumpyLab Monitor
 
-[![versão 1.0.0](https://img.shields.io/badge/vers%C3%A3o-1.0.0-238636)](CHANGELOG.md)
-[![licença MIT + Commons Clause](https://img.shields.io/badge/licen%C3%A7a-MIT_%2B_Commons_Clause-007ec6)](LICENSE)
-[![iOS e iPadOS 15+](https://img.shields.io/badge/iOS_%7C_iPadOS-15%2B-8250df)](docs/instalacao.md)
-[![Swift com UIKit](https://img.shields.io/badge/Swift-UIKit-f05138)](docs/desenvolvimento.md)
-[![Python 3.10+ para pareamento](https://img.shields.io/badge/pareamento-Python_3.10%2B-007ec6)](docs/pareamento.md)
+[![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-238636)](https://github.com/rapha83/grumpylab-monitor/releases/tag/v1.0.0)
+[![MIT with Commons Clause](https://img.shields.io/badge/license-MIT_%2B_Commons_Clause-007ec6)](LICENSE)
+[![iOS and iPadOS 15+](https://img.shields.io/badge/iOS_%7C_iPadOS-15%2B-8250df)](docs/installation.md)
+[![Swift and UIKit](https://img.shields.io/badge/Swift-UIKit-f05138)](docs/development.md)
+[![Python 3.10+ for pairing](https://img.shields.io/badge/pairing-Python_3.10%2B-007ec6)](docs/pairing.md)
 
-**Use o iPad como painel do seu laboratório ou acompanhe seus servidores pelo iPhone.** O GrumpyLab reúne computadores macOS, Windows e Linux em uma só tela. Você pode ver quais máquinas estão sob carga, quanto de memória de vídeo cada GPU usa e quantos tokens por segundo os modelos de IA geram.
+**Turn an iPad into a dashboard for your lab, or check your servers from an iPhone.** GrumpyLab brings macOS, Windows and Linux machines into one view. See which machine is under load, how much video memory each GPU uses and how many tokens per second your AI models generate.
 
-Para coletar métricas, o app se conecta por SSH a cada máquina, na rede local ou na nuvem. Você não precisa manter um servidor central. Se precisar investigar um problema, abra o terminal ou a tela remota no próprio app. Cada um desses acessos exige autorização separada.
+The app connects directly to each computer over SSH, on your local network or in the cloud. You don't need a central monitoring server. To investigate a problem, open a separately authorized terminal or remote desktop session in the app.
 
-**[Instalar](docs/instalacao.md) · [Parear por QR](docs/pareamento.md) · [Configurar SSH](docs/conexoes.md) · [Guia de uso](docs/uso.md) · [English](docs/english.md)**
+[![Download app project for iPhone and iPad](https://img.shields.io/badge/Download_app-iPhone_%26_iPad-16845b?style=for-the-badge)](https://github.com/rapha83/grumpylab-monitor/releases/download/v1.0.0/GrumpyLab-1.0.0.zip)
+[![Download collector and pairing wizard for macOS, Windows and Linux](https://img.shields.io/badge/Download_collector-macOS_%7C_Windows_%7C_Linux-0969da?style=for-the-badge)](https://github.com/rapha83/grumpylab-monitor/releases/download/v1.0.0/GrumpyLab-Setup-1.0.0.zip)
 
-![Visão geral no iPad com três máquinas simuladas, geração de tokens, uso da GPU e modelos em memória](docs/images/ipad.png)
+**App** — Extract the ZIP on a Mac and open `Install-GrumpyLab.command`. Xcode builds and signs the app with your Apple account for installation over USB.
 
-Na demonstração acima, os modelos A e B geram **26 e 19 tokens por segundo**. A soma no gráfico é **45 tok/s**. O modelo C está carregado e ocioso, então fica fora da soma.
+**Collector** — Extract the ZIP on the computer you want to monitor. Open `scripts/Setup-GrumpyLab.command` on macOS, run `sh scripts/Setup-GrumpyLab.command` on Linux or open `scripts/Setup-GrumpyLab.cmd` on Windows. If you already use SSH, see [manual collector setup](docs/collector.md).
+
+[Release notes](https://github.com/rapha83/grumpylab-monitor/releases/tag/v1.0.0) · [Source ZIP](https://github.com/rapha83/grumpylab-monitor/releases/download/v1.0.0/GrumpyLab-Source-1.0.0.zip) · [SHA-256 checksums](https://github.com/rapha83/grumpylab-monitor/releases/download/v1.0.0/GrumpyLab-1.0.0-SHA256.txt) · [Installation guide](docs/installation.md) · [QR pairing](docs/pairing.md) · [Manual SSH](docs/connections.md)
+
+![iPad overview showing three simulated machines, token generation, GPU usage and loaded models](docs/images/ipad.png)
+
+In this demo, models A and B generate **49 and 13 tokens per second**. Together they produce **62 tok/s**. Model C is loaded but idle, so it does not contribute to the total.
 
 <details>
-<summary>Ver o painel no iPhone Duo</summary>
+<summary>View the iPhone Duo dashboard</summary>
 
 <p align="center">
-  <img src="docs/images/iphone-duo.png" width="380" alt="Visão geral na tela externa do iPhone Duo com cartões de três máquinas simuladas e navegação lateral">
+  <img src="docs/images/iphone-duo.png" width="380" alt="iPhone Duo cover screen with three simulated machine cards and a navigation strip on the right">
 </p>
 
 </details>
 
-## Versão 1.0.0
+## Version 1.0.0
 
-O app abre em **Demonstração**, com dados fictícios. Experimente os gráficos, troque de máquina e explore as abas do painel antes de configurar uma conexão.
+GrumpyLab starts in **Demo**. Explore the charts and switch between machines before granting access to any computer. The app supports English and Brazilian Portuguese.
 
-| Aba | O que você pode fazer |
+| Tab | What you can do |
 | --- | --- |
-| **Visão geral** | Compare CPU, memória, disco e tráfego de rede entre máquinas. Acompanhe a geração de tokens ao lado do uso de GPU, temperatura e potência. |
-| **Máquinas** | Selecione uma GPU ou compare até [32 placas por máquina](docs/hardware.md). Com o [coletor opcional](docs/coletor.md), ordene processos por CPU, GPU ou RAM e veja o consumo de CPU e memória dos contêineres Docker em execução. |
-| **Modelos** | Veja em qual máquina e serviço cada modelo está carregado. Compare a média e o pico de geração no período escolhido e consulte o uso de contexto quando disponível. |
-| **Eventos** | Identifique quando uma máquina ficou inacessível e quando voltou. Configure [alertas por máquina](docs/instalacao.md#alertas) para temperatura da CPU e da GPU, memória e disco. |
+| **Overview** | Compare CPU, memory, disk and network traffic. Watch token generation alongside GPU utilization, temperature and power. |
+| **Machines** | Inspect a GPU or compare up to [32 GPUs per computer](docs/hardware.md). The [optional collector](docs/collector.md) lets you sort processes by CPU, GPU or RAM and check CPU and memory use by running Docker containers. |
+| **Models** | See which machine and service loaded each model. Compare average and peak generation rates over the selected period and check context usage when available. |
+| **Events** | See when machines went offline and came back. Set [per-machine alerts](docs/installation.md#alerts) for CPU and GPU temperature, memory and disk usage. |
 
-Os gráficos começam nos **últimos 5 minutos**. Você pode consultar de 1 minuto a 24 horas, conforme os dados disponíveis. O histórico local é opcional e ocupa até 4 MB por aparelho. **A coleta e os alertas só funcionam em primeiro plano.** Para usar o iPad como painel fixo, ative **Manter tela ligada**. O bloqueio automático do sistema volta a valer quando o app perde o foco.
+Charts open on the **last five minutes**. Select a window from one minute to 24 hours, depending on available samples. The optional local history file uses up to 4 MB per device. **Monitoring and alerts run only in the foreground.** For a fixed dashboard, enable **Keep screen awake**. System auto-lock resumes when the app loses focus.
 
-### Monitoramento de modelos de IA
+### AI model monitoring
 
-O gráfico separa as curvas por modelo, serviço e máquina. A soma **Σ** considera as taxas simultâneas disponíveis. O GrumpyLab consulta os serviços no computador monitorado, sem redirecionar os pedidos dos seus clientes de IA.
+Each chart series identifies a model, service and machine. **Σ** combines available simultaneous generation rates. GrumpyLab queries services on the monitored computer without routing your AI clients' requests through a proxy.
 
-| Serviço | Dados disponíveis |
+| Service | What GrumpyLab can show |
 | --- | --- |
-| **oMLX** | Atividade, taxa de geração, fila e uso de contexto quando informados pelo serviço. |
-| **Ollama** | Modelos carregados e indícios de uso recente. Para exibir tok/s, é necessária uma [integração de log compatível](docs/arquitetura.md#taxas-de-geração). O coletor padrão não lê esse log. |
-| **LM Studio** | Instâncias carregadas e limite de contexto. O app não estima tok/s para esse serviço. |
-| **vLLM** | Taxa média por modelo calculada entre duas leituras dos contadores de geração do Prometheus. |
+| **oMLX** | Activity, generation speed, queue and context usage when reported |
+| **Ollama** | Loaded models and signs of recent use. Token rates require a [compatible log integration](docs/architecture.md#generation-rates) separate from the standard collector. |
+| **LM Studio** | Loaded instances and context limits. The app does not estimate generation speed for this service. |
+| **vLLM** | Average generation speed per model between consecutive Prometheus counter samples |
 
-### Terminal e tela remota
+### Remote access
 
-- **Terminal SSH** — Use o shell da conta no macOS, escolha entre o shell padrão, Bash e Zsh no Linux ou abra PowerShell e WSL no Windows.
-- **Tela remota** — Acesse o Compartilhamento de Tela do Mac, o RDP do Windows ou VNC/RDP no Linux. A sessão começa em modo de visualização. Ative o controle para usar o mouse virtual, clicar com o botão direito e arrastar janelas.
-- **iPhone Duo** — Na tela externa, a navegação fica na lateral. No [Modo Mesa](docs/uso.md#usar-como-painel-fixo), acompanhe o gráfico na parte superior e use a base para selecionar uma máquina ou abrir uma sessão.
+- **SSH terminal** — Use your account shell on macOS, the default shell, Bash or Zsh on Linux, or PowerShell and WSL on Windows.
+- **Remote desktop** — Connect to macOS Screen Sharing, Windows RDP or Linux VNC/RDP. Sessions start in view-only mode. Enable control to use the virtual mouse, right-click and drag windows.
+- **iPhone Duo** — Use the cover screen for quick checks. In [tabletop mode](docs/usage.md#use-a-stationary-dashboard), watch the chart above the fold and select a machine or open a session below it.
 
-Os perfis e as chaves ficam no Keychain de cada aparelho. O [acesso remoto](docs/acesso-remoto.md) usa uma senha local do app, com opção de Touch ID ou Face ID.
+Profiles and keys stay in each device's Keychain. A local app password protects [interactive sessions](docs/remote-access.md). You can also enable Touch ID or Face ID.
 
-## Primeiros passos
+## Getting started
 
-Você precisa de um Mac com Xcode compatível, uma conta Apple para assinar o app e um iPhone ou iPad com sistema 15 ou posterior. O instalador usa Python 3.9 ou superior. Confira os [requisitos de compilação](docs/desenvolvimento.md#bibliotecas-de-tela-remota) se estiver usando o código-fonte.
+1. **On the Mac**, use a compatible Xcode, an Apple account and Python 3.9 or later. Run `./Install-GrumpyLab.command --check` from the extracted app folder. Connect and unlock your device. Check the team and bundle ID before confirming installation. A source checkout requires [additional build tools](docs/development.md#native-desktop-library).
+2. **On the monitored computer**, choose [QR pairing](docs/pairing.md) with Python 3.10 or later on a private network, or configure an [existing SSH server](docs/connections.md). With manual SSH, permissions depend on the server account and its restrictions.
+3. **In the app**, open **Settings → Connections → Manage machines → +**. Scan and verify the code on both devices or choose manual setup. Save **Connections** as the source and check **Machines** for the first reading.
 
-1. **No Mac**, na raiz do projeto, execute `./Install-GrumpyLab.command --check`. Conecte e desbloqueie o aparelho. Abra [Install-GrumpyLab.command](Install-GrumpyLab.command) e confira a equipe e o identificador do app.
-2. **No computador monitorado**, escolha o [assistente de leitura](docs/pareamento.md) ou use um [servidor SSH existente](docs/conexoes.md). O assistente requer Python 3.10 ou superior e uma rede privada.
-3. **No app**, abra **Ajustes → Conexões → Gerenciar máquinas → +**. Leia o QR e compare o código nos dois lados ou escolha o cadastro manual. Salve a fonte **Conexões** e confira a primeira leitura em **Máquinas**.
+QR pairing grants read-only monitoring. Remote desktop requires a private destination reachable directly or over a VPN. Keep desktop ports off the public internet.
 
-**Já usa o GrumpyLab?** Atualize por cima da instalação anterior com o mesmo identificador de app, equipe e acesso ao Keychain. Confira o [guia de atualização](docs/lancamento.md#atualizar-um-aparelho) antes de trocar de Mac ou renovar a assinatura.
+**Upgrading?** Install over the existing app with the same bundle ID, signing team and Keychain access. Review the [upgrade checklist](docs/distribution.md#upgrade-an-existing-installation) before changing Macs or renewing a profile.
 
-## Escolha o acesso necessário
+## Project documentation
 
-| Objetivo | Caminho recomendado |
-| --- | --- |
-| Somente métricas em rede privada | [Pareamento por QR](docs/pareamento.md) com serviço de leitura |
-| Monitorar um servidor em nuvem | [SSH manual](docs/conexoes.md) com chave do servidor conferida por um canal independente |
-| Ver processos, serviços de IA e contêineres | [Coletor opcional](docs/coletor.md) |
-| Executar comandos ou controlar a tela | [Terminal e tela remota](docs/acesso-remoto.md), com autorização própria |
+- [Dashboard and troubleshooting](docs/usage.md) · [Data and privacy](docs/privacy.md) · [Security reports](SECURITY.md)
+- [Architecture](docs/architecture.md) · [Build and test](docs/development.md) · [Contributing](CONTRIBUTING.md)
+- [Changelog](CHANGELOG.md) · [Packages and verification](docs/distribution.md)
 
-O pareamento por QR autoriza apenas leitura. A tela remota exige um destino em rede privada, acessível diretamente ou por VPN. No SSH manual, as permissões efetivas dependem da conta e das restrições configuradas no servidor. Não publique portas de tela remota na internet.
+The roadmap covers Docker and service management in 1.1 and automation in 1.2. Continuous collection, widgets and notifications are under consideration without a target version.
 
-## Documentação do projeto
+## License
 
-- [Uso diário e diagnóstico](docs/uso.md) · [Dados e privacidade](docs/privacidade.md) · [Relato de segurança](SECURITY.md)
-- [Arquitetura](docs/arquitetura.md) · [Compilação e testes](docs/desenvolvimento.md) · [Como contribuir](CONTRIBUTING.md)
-- [Alterações da versão](CHANGELOG.md) · [Pacotes e verificação](docs/lancamento.md)
+The project's own code and documentation use the [MIT License with Commons Clause v1.0](LICENSE). You can use the software internally, modify it and redistribute it free of charge while preserving the notices. The Commons Clause restricts selling the software and paid products or services whose value derives entirely or substantially from it.
 
-O planejamento prevê gestão de Docker e serviços na 1.1 e automação na 1.2. Coleta contínua, widgets e notificações estão em avaliação, sem versão definida.
-
-## Licença
-
-O código próprio e a documentação são disponibilizados sob [MIT com Commons Clause v1.0](LICENSE). É permitido usar internamente, modificar e redistribuir gratuitamente, mantendo os avisos. A licença restringe a venda do software e a oferta remunerada de produtos ou serviços cujo valor derive integral ou substancialmente dele. Consulte o texto integral antes de redistribuir.
-
-Esta é uma licença de código disponível com restrição comercial. [Bibliotecas e recursos de terceiros](THIRD_PARTY.md) têm licenças próprias.
+This is a source-available license with a commercial restriction. [Third-party components](THIRD_PARTY.md) retain their own licenses.

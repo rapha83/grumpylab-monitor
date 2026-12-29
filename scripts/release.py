@@ -10,8 +10,8 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = "scripts/release-files.txt"
-DOCS = {"arquitetura", "coletor", "conexoes", "desenvolvimento", "hardware", "instalacao",
-        "pareamento", "privacidade", "acesso-remoto", "lancamento", "uso"}
+DOCS = {"architecture", "collector", "connections", "development", "distribution", "hardware",
+        "installation", "pairing", "privacy", "remote-access", "usage"}
 SETUP = {"LICENSE", "scripts/Install-Collector.cmd", "scripts/Install-Collector.command", "scripts/collector.py",
          "scripts/Setup-GrumpyLab.cmd", "scripts/Setup-GrumpyLab.command",
          "Sources/MonitorCore/Linux.swift", "Sources/MonitorCore/Probes.swift"} | {

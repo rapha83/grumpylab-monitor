@@ -1,17 +1,13 @@
-# Relatos de segurança
+# Security policy
 
-A linha mantida é a 1.0.x. Use a revisão mais recente disponível e confira a [política de dados](docs/privacidade.md).
+The maintained release line is 1.0.x. Use the latest available patch and review the [privacy guide](docs/privacy.md).
 
-## Como relatar
+## Report a security issue
 
-Na aba **Security** do GitHub, use **Report a vulnerability** quando disponível. Se a opção não aparecer, solicite um canal privado em uma issue, sem informar detalhes do problema. Não inclua dados de acesso em nenhuma mensagem.
+On GitHub, use **Security → Report a vulnerability** when available. Otherwise open an issue requesting a private channel without describing the problem publicly.
 
-Informe a versão afetada, o sistema operacional, o impacto observado e os passos mínimos com exemplos fictícios. Remova nomes de máquinas, endereços, chaves, tokens, QR, sessões, perfis, capturas e saídas de terminal. Não teste em computadores de terceiros.
+In private, include the affected version, operating system, observed impact and minimal steps using synthetic examples. Omit machine names, addresses, keys, tokens, pairing codes, sessions, profiles, screenshots and terminal output. Test only on systems you are authorized to use.
 
-## Caso uma credencial seja exposta
+## If a credential is exposed
 
-Revogue a autorização no servidor e substitua a credencial afetada. Remover uma máquina do painel mantém as chaves para restauração. Apagar um arquivo do Git também não remove suas versões anteriores. Avise a manutenção pelo canal privado para coordenar a remoção das cópias publicadas.
-
-## Security reports in English
-
-Use **Security → Report a vulnerability** when available. Otherwise request a private channel in an issue without disclosing the problem. Include the affected version, platform, impact and a minimal example using synthetic data. Never send keys, logs, network details or pairing codes. Revoke exposed credentials at their source.
+Revoke the authorization on the server and replace the affected credential. Archiving a machine retains its keys for restoration. Deleting a file from Git leaves earlier versions in history. Contact the maintainers privately to coordinate removal of published copies.

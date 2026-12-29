@@ -1,28 +1,28 @@
-name: Relatar problema
-description: Informe um erro reproduzível com dados fictícios
+name: Bug report
+description: Report a reproducible issue using synthetic data
 body:
   - type: markdown
     attributes:
       value: |
-        Use somente dados fictícios. Não inclua endereços, QR, chaves, perfis ou logs completos.
-        Para questões de segurança, consulte SECURITY.md antes de abrir uma issue.
+        Use synthetic data only. Omit addresses, QR codes, keys, profiles and full logs.
+        For security concerns, read SECURITY.md before opening an issue.
   - type: input
     id: version
     attributes:
-      label: Versão do app e do sistema
-      placeholder: Versão, plataforma e modo de conexão, sem identificadores
+      label: App and operating system versions
+      placeholder: Version, platform and connection mode without identifiers
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
-      label: Passos para reproduzir
-      description: Se possível, reproduza no modo Demonstração.
+      label: Steps to reproduce
+      description: Use Demo if possible.
     validations:
       required: true
   - type: textarea
     id: outcome
     attributes:
-      label: Resultado esperado e resultado observado
+      label: Expected and actual results
     validations:
       required: true
